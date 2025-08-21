@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stock & Sales — 29 Depots / 8 Products</title>
+  <link rel="stylesheet" href="stock.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>📦 Stock & Sales Manager</h1>
+      <span class="pill" id="status">Unsaved</span>
+    </header>
+
+    <section class="card">
+      <div class="toolbar">
+        <div>
+          <label for="workDate">Date</label>
+          <input type="date" id="workDate" />
+        </div>
+        <div>
+          <label for="productSelect">Product</label>
+          <select id="productSelect"></select>
+        </div>
+        <div>
+          <label for="variantToggle">Variants</label>
+          <div class="chipbar" id="variantToggle"></div>
+        </div>
+        <div>
+          <label for="searchDepot">Search Depot</label>
+          <input id="searchDepot" placeholder="Type to filter depots..." />
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <button class="btn" id="saveBtn">Save (Local)</button>
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <button class="btn secondary" id="resetBtn">Clear Sheet</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid two" style="margin-top:16px">
+      <!-- Left: Depot Sheet -->
+      <section class="card" style="overflow:hidden">
+        <div class="section-title">
+          <h2>Depot Sheet — <span id="sheetTitle">Loading…</span></h2>
+          <div class="right">
+            <span class="hint">Enter numbers only. Remaining & Required are auto.</span>
+          </div>
+        </div>
+        <div style="max-height:60vh;overflow:auto">
+          <table id="depotTable">
+            <thead id="thead"></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        <div class="totals" id="totals"></div>
+        <div class="footnote">Formulae: <span class="pill">Remaining = Opening + Dispatched − Sales</span> <span class="pill">Available After PO = Remaining − Purchase Orders</span> <span class="pill">Required From Factory = max(0, Purchase Orders − Remaining)</span></div>
+      </section>
+
+      <!-- Right: Factory & Masters -->
+      <section class="card">
+        <div class="section-title">
+          <h2>🏭 Factory & Master Data</h2>
+          <div class="right">
+            <button class="btn secondary" id="editMastersBtn">Edit Masters</button>
+          </div>
+        </div>
+        <div style="padding:12px 16px">
+          <h3 style="margin:0 0 8px 0;font-size:13px;color:#cfe0ff">Factory Stock (by Product × Variant)</h3>
+          <div class="chipbar" id="factoryChips"></div>
+          <div class="divider"></div>
+          <div id="factoryGrid"></div>
+          <div class="divider"></div>
+          <p class="hint">Dispatching to depots reduces factory stock. Use the "Dispatched" column in the sheet to allocate per-depot quantities.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Masters Modal (simple inline) -->
+    <section id="masters" class="card" style="margin-top:16px;display:none">
+      <div class="section-title">
+        <h2>✏️ Edit Masters</h2>
+        <div class="right">
+          <button class="btn" id="closeMasters">Done</button>
+        </div>
+      </div>
+      <div style="padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div>
+          <h3 style="margin:0 0 8px 0;font-size:13px;color:#cfe0ff">Depot Names (29)</h3>
+          <textarea id="depotNames" rows="12" placeholder="One depot per line…"></textarea>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <button class="btn" id="applyDepots">Apply</button>
+            <button class="btn secondary" id="resetDepots">Reset</button>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 8px 0;font-size:13px;color:#cfe0ff">Product Names (8)</h3>
+          <textarea id="productNames" rows="12" placeholder="One product per line…"></textarea>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <button class="btn" id="applyProducts">Apply</button>
+            <button class="btn secondary" id="resetProducts">Reset</button>
+          </div>
+          <div class="divider" style="margin:14px 0"></div>
+          <h3 style="margin:0 0 8px 0;font-size:13px;color:#cfe0ff">Variants</h3>
+          <div class="chipbar" id="variantList"></div>
+        </div>
+      </div>
+      <div class="footnote">Master changes affect new/edited records going forward and saved locally in your browser.</div>
+    </section>
+
+  </div>
+    <script src="stock.js"></script>
+</body>
+</html>
